@@ -37,14 +37,23 @@ server:
       configuration:
         rootPath: ${env.SAPUI5_TEST_RESOURCES}
     # proxy to backend service
-    - name: ui5-middleware-route-proxy
+    # - name: ui5-middleware-route-proxy
+    #   afterMiddleware: compression
+    #   configuration:
+    #     /sap/bc:
+    #       target: PROXY_TARGET
+    #       auth:
+    #         user: PROXY_AUTH_USER
+    #         pass: PROXY_AUTH_PASS
+    #         client: PROXY_CLIENT
+    #       changeOrigin: true
+    - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        /sap/bc:
-          target: PROXY_TARGET
-          auth:
-            user: PROXY_AUTH_USER
-            pass: PROXY_AUTH_PASS
+        ignoreCertErrors: true
+        backend:
+        - path: /sap
+          url: http://vhosts4d.awscloud.msg.de:8001    
     - name: ui5-middleware-livereload
       afterMiddleware: compression
       configuration:

@@ -1,4 +1,4 @@
-import $ from "jQuery.sap.global";
+import jQuery from "sap/ui/thirdparty/jquery";
 
 export default {
     /**
@@ -33,7 +33,7 @@ export default {
     ) {
         this._addCSRFToRequestData(headers, CSRFToken);
         return new Promise((fnResolve, fnReject) => {
-            $.ajax({
+            jQuery.ajax({
                 url: sUrl,
                 headers: headers,
                 method: method,
@@ -65,17 +65,17 @@ export default {
     sendSync(sUrl, { method = "GET", data, dataType = "json", headers = {}, CSRFToken = "" } = {}) {
         let oResponse;
         this._addCSRFToRequestData(headers, CSRFToken);
-        $.ajax({
+        jQuery.ajax({
             method,
             url: sUrl,
             data,
             dataType,
             async: false,
             headers,
-            success: (oData, sStatusText, oJqXHR) => {
+            success: (oData, _, oJqXHR) => {
                 oResponse = { data: oData, status: oJqXHR.status };
             },
-            error: (oJqXHR, statusText, sError) => {
+            error: (oJqXHR, _, sError) => {
                 oResponse = { error: sError, status: oJqXHR.status };
             }
         });
