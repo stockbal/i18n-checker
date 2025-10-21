@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
-specVersion: "2.3"
+specVersion: "3.1"
 metadata:
   name: i18n-checker
 type: application
@@ -29,3 +29,5 @@ server:
           auth:
             user: PROXY_AUTH_USER
             pass: PROXY_AUTH_PASS
+            client: PROXY_CLIENT
+          changeOrigin: true

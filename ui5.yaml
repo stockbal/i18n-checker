@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
-specVersion: "2.3"
+specVersion: "3.1"
 metadata:
   name: i18n-checker
 type: application
@@ -37,23 +37,16 @@ server:
       configuration:
         rootPath: ${env.SAPUI5_TEST_RESOURCES}
     # proxy to backend service
-    # - name: ui5-middleware-route-proxy
-    #   afterMiddleware: compression
-    #   configuration:
-    #     /sap/bc:
-    #       target: PROXY_TARGET
-    #       auth:
-    #         user: PROXY_AUTH_USER
-    #         pass: PROXY_AUTH_PASS
-    #         client: PROXY_CLIENT
-    #       changeOrigin: true
-    - name: fiori-tools-proxy
+    - name: ui5-middleware-route-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertErrors: true
-        backend:
-        - path: /sap
-          url: http://vhosts4d.awscloud.msg.de:8001    
+        /sap/bc:
+          target: PROXY_TARGET
+          auth:
+            user: PROXY_AUTH_USER
+            pass: PROXY_AUTH_PASS
+            client: PROXY_CLIENT
+          changeOrigin: true
     - name: ui5-middleware-livereload
       afterMiddleware: compression
       configuration:

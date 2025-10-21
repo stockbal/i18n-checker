@@ -27,6 +27,7 @@ $ npm i
 PROXY_AUTH_USER=<username on ABAP system>
 PROXY_AUTH_PASS=<password on ABAP system>
 PROXY_TARGET=<URL to ABAP system>
+PROXY_CLIENT=<Client of ABAP system>
 
 # variables for ABAP Deployment
 UI5_TASK_NWABAP_DEPLOYER__USER=<username on ABAP system>
@@ -42,7 +43,7 @@ SAPUI5_TEST_RESOURCES=<root path to unpacked saoui5 lib>/test-resources
 
 ## Testing
 ```
-$ npm run start
+$ npm start
 ```
 
 ## Deployment to ABAP System
